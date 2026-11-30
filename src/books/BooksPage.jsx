@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { listBooks } from '../api.js'
 import BookDetail from './BookDetail.jsx'
 import Cover from './Cover.jsx'
+import Pager from '../components/Pager.jsx'
+import { resultsLabel } from '../format.js'
 import './books.css'
 
 const PAGE_SIZE = 20
@@ -60,12 +62,11 @@ export default function BooksPage() {
   }
 
   const total = page?.total ?? 0
-  const firstShown = total === 0 ? 0 : offset + 1
-  const lastShown = Math.min(offset + PAGE_SIZE, total)
+  const pager = { offset, total, pageSize: PAGE_SIZE, loading, onChange: setOffset }
 
   return (
     <section className="books-page">
-      <form className="book-filters" onSubmit={search}>
+      <form className="filters" onSubmit={search}>
         <label>
           Title
           <input
@@ -125,10 +126,8 @@ export default function BooksPage() {
       {!error && (
         <>
           <div className="results-bar">
-            <span>
-              {loading ? 'Loading…' : `Showing ${firstShown}–${lastShown} of ${total.toLocaleString()} books`}
-            </span>
-            <Pager offset={offset} total={total} loading={loading} onChange={setOffset} />
+            <span>{resultsLabel({ ...pager, noun: 'books' })}</span>
+            <Pager {...pager} />
           </div>
 
           {!loading && total === 0 && <p className="message">No books match those filters.</p>}
@@ -151,7 +150,7 @@ export default function BooksPage() {
 
           {total > PAGE_SIZE && (
             <div className="results-bar bottom">
-              <Pager offset={offset} total={total} loading={loading} onChange={setOffset} />
+              <Pager {...pager} />
             </div>
           )}
         </>
@@ -161,27 +160,5 @@ export default function BooksPage() {
         <BookDetail key={selectedId} id={selectedId} onClose={() => setSelectedId(null)} />
       )}
     </section>
-  )
-}
-
-function Pager({ offset, total, loading, onChange }) {
-  const pageNumber = Math.floor(offset / PAGE_SIZE) + 1
-  const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE))
-  return (
-    <span className="pager">
-      <button type="button" disabled={loading || offset === 0} onClick={() => onChange(offset - PAGE_SIZE)}>
-        ← Previous
-      </button>
-      <span>
-        Page {pageNumber} of {pageCount.toLocaleString()}
-      </span>
-      <button
-        type="button"
-        disabled={loading || offset + PAGE_SIZE >= total}
-        onClick={() => onChange(offset + PAGE_SIZE)}
-      >
-        Next →
-      </button>
-    </span>
   )
 }

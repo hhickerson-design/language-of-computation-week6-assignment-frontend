@@ -31,17 +31,41 @@ async function request(path, options = {}) {
   return body
 }
 
-// GET /books — returns { total, limit, offset, items }.
-// Empty filters are left out so the backend uses its defaults.
-export function listBooks(params = {}) {
+// Builds "?a=1&b=2", leaving out empty filters so the backend uses its defaults.
+function queryString(params = {}) {
   const query = new URLSearchParams()
   for (const [key, value] of Object.entries(params)) {
     if (value !== '' && value !== null && value !== undefined) query.set(key, value)
   }
-  return request(`/books?${query}`)
+  return `?${query}`
 }
 
+const send = (method, path, body) =>
+  request(path, { method, body: body === undefined ? undefined : JSON.stringify(body) })
+
+// ----- Books -----
+
+// GET /books — returns { total, limit, offset, items }.
+export const listBooks = (params) => request(`/books${queryString(params)}`)
+
 // GET /books/{id}
-export function getBook(id) {
-  return request(`/books/${id}`)
-}
+export const getBook = (id) => request(`/books/${id}`)
+
+// ----- Members -----
+
+// GET /members — returns { total, limit, offset, items }.
+export const listMembers = (params) => request(`/members${queryString(params)}`)
+
+// POST /members with { name, email, joined_on? }
+export const createMember = (member) => send('POST', '/members', member)
+
+// PATCH /members/{id} with only the fields that changed
+export const updateMember = (id, changes) => send('PATCH', `/members/${id}`, changes)
+
+// DELETE /members/{id} — refused (409) while they have books out
+export const deleteMember = (id) => send('DELETE', `/members/${id}`)
+
+// ----- Loans -----
+
+// GET /loans — newest first; filters: status, member_id, book_id
+export const listLoans = (params) => request(`/loans${queryString(params)}`)

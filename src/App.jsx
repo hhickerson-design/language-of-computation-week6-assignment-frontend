@@ -1,8 +1,33 @@
+import { useEffect, useState } from 'react'
 import BooksPage from './books/BooksPage.jsx'
+import MembersPage from './members/MembersPage.jsx'
 
-// The app's frame. Members and Loans screens will be added to the nav
-// once the backend has endpoints for them.
+// Each screen has its own address after the "#", e.g. http://localhost:5173/#members.
+// That keeps the browser's Back button and refresh working without a routing library.
+const PAGES = [
+  { id: 'books', label: 'Books', Component: BooksPage },
+  { id: 'members', label: 'Members', Component: MembersPage },
+]
+
+function currentPageId() {
+  const id = window.location.hash.slice(1)
+  return PAGES.some((p) => p.id === id) ? id : PAGES[0].id
+}
+
 export default function App() {
+  const [pageId, setPageId] = useState(currentPageId)
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setPageId(currentPageId())
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  const { Component } = PAGES.find((p) => p.id === pageId)
+
   return (
     <>
       <header className="app-header">
@@ -21,14 +46,21 @@ export default function App() {
             </span>
           </a>
           <nav aria-label="Main">
-            <a href="#books" className="active" aria-current="page">
-              Books
-            </a>
+            {PAGES.map((p) => (
+              <a
+                key={p.id}
+                href={`#${p.id}`}
+                className={p.id === pageId ? 'active' : undefined}
+                aria-current={p.id === pageId ? 'page' : undefined}
+              >
+                {p.label}
+              </a>
+            ))}
           </nav>
         </div>
       </header>
       <main>
-        <BooksPage />
+        <Component />
       </main>
     </>
   )
