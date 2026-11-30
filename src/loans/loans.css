@@ -1,0 +1,108 @@
+.loan-book {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 220px;
+}
+
+.loan-book .cover,
+.chosen-book .cover,
+.book-picker .cover {
+  flex: none;
+  width: 36px;
+  border-radius: 3px;
+}
+
+.loan-book .cover.placeholder,
+.chosen-book .cover.placeholder,
+.book-picker .cover.placeholder {
+  font-size: 1rem;
+}
+
+.loan-book-title {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.data-table tr.is-overdue td:first-child {
+  box-shadow: inset 3px 0 0 var(--danger);
+}
+
+.overdue-date {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Lend form */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.form-label {
+  font-weight: 500;
+}
+
+.chosen-book {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.chosen-book > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.book-picker {
+  display: flex;
+  flex-direction: column;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 0;
+  margin: 0.25rem 0 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.book-picker li + li {
+  border-top: 1px solid var(--border);
+}
+
+.book-picker button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+
+.book-picker button:hover,
+.book-picker button:focus-visible {
+  background: rgb(127 127 127 / 0.08);
+}
+
+.book-picker button > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.renew-summary {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.renew-summary .badge {
+  margin-left: 0.5rem;
+}

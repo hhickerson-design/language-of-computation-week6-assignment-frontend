@@ -1,122 +1,69 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useState } from 'react'
+import BooksPage from './books/BooksPage.jsx'
+import MembersPage from './members/MembersPage.jsx'
+import LoansPage from './loans/LoansPage.jsx'
 
-function App() {
-  const [count, setCount] = useState(0)
+// Each screen has its own address after the "#", e.g. http://localhost:5173/#members.
+// That keeps the browser's Back button and refresh working without a routing library.
+const PAGES = [
+  { id: 'books', label: 'Books', Component: BooksPage },
+  { id: 'members', label: 'Members', Component: MembersPage },
+  { id: 'loans', label: 'Loans', Component: LoansPage },
+]
+
+function currentPageId() {
+  const id = window.location.hash.slice(1)
+  return PAGES.some((p) => p.id === id) ? id : PAGES[0].id
+}
+
+export default function App() {
+  const [pageId, setPageId] = useState(currentPageId)
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setPageId(currentPageId())
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  const { Component } = PAGES.find((p) => p.id === pageId)
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+      <header className="app-header">
+        <div className="app-header-inner">
+          <a href="#books" className="brand">
+            <span className="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5v-2Z" />
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H19" />
+                <path d="M9 7h6" />
+              </svg>
+            </span>
+            <span className="brand-text">
+              <span className="brand-name">Library</span>
+              <span className="brand-tagline">Books · Members · Loans</span>
+            </span>
+          </a>
+          <nav aria-label="Main">
+            {PAGES.map((p) => (
+              <a
+                key={p.id}
+                href={`#${p.id}`}
+                className={p.id === pageId ? 'active' : undefined}
+                aria-current={p.id === pageId ? 'page' : undefined}
+              >
+                {p.label}
+              </a>
+            ))}
+          </nav>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      </header>
+      <main>
+        <Component />
+      </main>
     </>
   )
 }
-
-export default App
