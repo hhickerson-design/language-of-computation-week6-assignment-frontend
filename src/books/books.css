@@ -30,6 +30,20 @@
   border-color: var(--accent);
 }
 
+.cover-wrap {
+  position: relative;
+  display: block;
+}
+
+.badge.on-loan-badge {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  background: #b8700f;
+  color: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+}
+
 .cover {
   width: 100%;
   aspect-ratio: 2 / 3;

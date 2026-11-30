@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import BooksPage from './books/BooksPage.jsx'
 import MembersPage from './members/MembersPage.jsx'
+import LoansPage from './loans/LoansPage.jsx'
 
 // Each screen has its own address after the "#", e.g. http://localhost:5173/#members.
 // That keeps the browser's Back button and refresh working without a routing library.
 const PAGES = [
   { id: 'books', label: 'Books', Component: BooksPage },
   { id: 'members', label: 'Members', Component: MembersPage },
+  { id: 'loans', label: 'Loans', Component: LoansPage },
 ]
 
 function currentPageId() {

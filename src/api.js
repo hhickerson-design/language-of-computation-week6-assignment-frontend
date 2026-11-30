@@ -69,3 +69,15 @@ export const deleteMember = (id) => send('DELETE', `/members/${id}`)
 
 // GET /loans — newest first; filters: status, member_id, book_id
 export const listLoans = (params) => request(`/loans${queryString(params)}`)
+
+// POST /loans with { book_id, member_id, due_on? } — refused (409) if the book is already out
+export const createLoan = (loan) => send('POST', '/loans', loan)
+
+// PATCH /loans/{id} with a new due date (renewing)
+export const renewLoan = (id, dueOn) => send('PATCH', `/loans/${id}`, { due_on: dueOn })
+
+// POST /loans/{id}/return — marks it returned today
+export const returnLoan = (id) => send('POST', `/loans/${id}/return`)
+
+// DELETE /loans/{id} — only for loans entered by mistake
+export const deleteLoan = (id) => send('DELETE', `/loans/${id}`)

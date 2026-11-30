@@ -24,8 +24,15 @@ The frontend calls `http://localhost:8000` by default. To use another address, c
 | Path | What it is |
 | --- | --- |
 | `src/api.js` | Every call to the backend, plus turning its error replies into readable messages |
-| `src/App.jsx` | The page frame: header and navigation |
-| `src/books/` | The Books screen: search and filters, paged results, and a detail panel |
+| `src/App.jsx` | The page frame: header and the Books / Members / Loans tabs (`#books`, `#members`, `#loans`) |
+| `src/books/` | Books: search and filters (including on the shelf / on loan), paged results, and a detail panel |
+| `src/members/` | Members: search, add, edit, delete, and each member's loans |
+| `src/loans/` | Loans: filter by status (out, overdue, returned), lend a book, renew, return, delete |
+| `src/components/` | Pieces every screen shares: page buttons and the pop-up window |
+| `src/usePaged.js`, `src/format.js` | Loading a page of results, and date/status formatting |
+
+When the backend refuses something (for example deleting a member who still has books out),
+the screen shows the backend's own message as-is.
 
 ## Working together
 

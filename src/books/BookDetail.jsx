@@ -43,6 +43,9 @@ export default function BookDetail({ id, onClose }) {
               <p className="subtle">Originally published as “{book.original_title}”</p>
             )}
             <p className="detail-authors">{book.authors}</p>
+            <p>
+              <span className={`badge ${book.on_loan ? 'warn' : 'ok'}`}>{book.on_loan ? 'On loan' : 'On the shelf'}</span>
+            </p>
             <dl>
               <Field label="Published" value={book.original_publication_year} />
               <Field

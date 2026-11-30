@@ -16,7 +16,7 @@ const SORT_OPTIONS = [
   { value: 'year', label: 'Publication year' },
 ]
 
-const EMPTY_FILTERS = { q: '', author: '', min_rating: '', sort: 'id', descending: false }
+const EMPTY_FILTERS = { q: '', author: '', min_rating: '', available: '', sort: 'id', descending: false }
 
 export default function BooksPage() {
   // What's typed in the form, vs. what we last searched for.
@@ -96,6 +96,14 @@ export default function BooksPage() {
           </select>
         </label>
         <label>
+          Availability
+          <select value={draft.available} onChange={(e) => updateDraft('available', e.target.value)}>
+            <option value="">Any</option>
+            <option value="true">On the shelf</option>
+            <option value="false">On loan</option>
+          </select>
+        </label>
+        <label>
           Sort by
           <select value={draft.sort} onChange={(e) => updateDraft('sort', e.target.value)}>
             {SORT_OPTIONS.map((o) => (
@@ -136,7 +144,10 @@ export default function BooksPage() {
             {page?.items.map((book) => (
               <li key={book.id}>
                 <button type="button" className="book-card" onClick={() => setSelectedId(book.id)}>
-                  <Cover book={book} />
+                  <span className="cover-wrap">
+                    <Cover book={book} />
+                    {book.on_loan && <span className="badge warn on-loan-badge">On loan</span>}
+                  </span>
                   <span className="book-title">{book.title}</span>
                   <span className="book-authors">{book.authors}</span>
                   <span className="book-meta">
